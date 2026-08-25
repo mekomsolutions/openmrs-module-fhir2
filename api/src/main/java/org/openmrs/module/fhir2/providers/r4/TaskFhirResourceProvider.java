@@ -24,7 +24,6 @@ import ca.uhn.fhir.rest.annotation.Read;
 import ca.uhn.fhir.rest.annotation.ResourceParam;
 import ca.uhn.fhir.rest.annotation.Search;
 import ca.uhn.fhir.rest.annotation.Sort;
-import ca.uhn.fhir.rest.annotation.Update;
 import ca.uhn.fhir.rest.api.MethodOutcome;
 import ca.uhn.fhir.rest.api.PatchTypeEnum;
 import ca.uhn.fhir.rest.api.SortSpec;
@@ -33,7 +32,6 @@ import ca.uhn.fhir.rest.api.server.RequestDetails;
 import ca.uhn.fhir.rest.param.DateRangeParam;
 import ca.uhn.fhir.rest.param.ReferenceAndListParam;
 import ca.uhn.fhir.rest.param.TokenAndListParam;
-import ca.uhn.fhir.rest.server.IResourceProvider;
 import ca.uhn.fhir.rest.server.exceptions.InvalidRequestException;
 import ca.uhn.fhir.rest.server.exceptions.ResourceNotFoundException;
 import lombok.Setter;
@@ -52,7 +50,7 @@ import org.springframework.stereotype.Component;
 @Component("taskFhirR4ResourceProvider")
 @R4Provider
 @Setter(PACKAGE)
-public class TaskFhirResourceProvider implements IResourceProvider {
+public class TaskFhirResourceProvider extends BaseUpsertFhirResourceProvider<Task> {
 	
 	@Autowired
 	private FhirTaskService service;
@@ -76,9 +74,9 @@ public class TaskFhirResourceProvider implements IResourceProvider {
 		return FhirProviderUtils.buildCreate(service.create(newTask));
 	}
 	
-	@Update
-	public MethodOutcome updateTask(@IdParam IdType id, @ResourceParam Task task) {
-		return FhirProviderUtils.buildUpdate(service.update(id.getIdPart(), task));
+	@Override
+	protected MethodOutcome doUpsert(IdType id, Task task, RequestDetails requestDetails, boolean createIfNotExists) {
+		return FhirProviderUtils.buildUpdate(service.update(id.getIdPart(), task, requestDetails, createIfNotExists));
 	}
 	
 	@Patch
@@ -104,6 +102,7 @@ public class TaskFhirResourceProvider implements IResourceProvider {
 	        @OptionalParam(name = Task.SP_BASED_ON, chainWhitelist = { "" }) ReferenceAndListParam basedOnReference,
 	        @OptionalParam(name = Task.SP_OWNER, chainWhitelist = { "" }) ReferenceAndListParam ownerReference,
 	        @OptionalParam(name = Task.SP_SUBJECT, chainWhitelist = { "" }) ReferenceAndListParam forReference,
+	        @OptionalParam(name = Task.SP_FOCUS, chainWhitelist = { "" }) ReferenceAndListParam focusReference,
 	        @OptionalParam(name = Task.SP_CODE) TokenAndListParam taskCode,
 	        @OptionalParam(name = Task.SP_STATUS) TokenAndListParam status,
 	        @OptionalParam(name = Task.SP_RES_ID) TokenAndListParam id,
@@ -113,7 +112,8 @@ public class TaskFhirResourceProvider implements IResourceProvider {
 		if (CollectionUtils.isEmpty(includes)) {
 			includes = null;
 		}
-		return service.searchForTasks(new TaskSearchParams(basedOnReference, ownerReference, forReference, taskCode, status,
-		        id, lastUpdated, sort, includes));
+		return service.searchForTasks(TaskSearchParams.builder().basedOnReference(basedOnReference)
+		        .ownerReference(ownerReference).forReference(forReference).focusReference(focusReference).taskCode(taskCode)
+		        .status(status).id(id).lastUpdated(lastUpdated).sort(sort).includes(includes).build());
 	}
 }

@@ -289,6 +289,8 @@ public final class FhirConstants {
 	
 	public static final String FOR_REFERENCE_SEARCH_HANDLER = "for.reference.search.handler";
 	
+	public static final String FOCUS_REFERENCE_SEARCH_HANDLER = "focus.reference.search.handler";
+	
 	public static final String RESULT_SEARCH_HANDLER = "result.search.handler";
 	
 	public static final String COMMON_SEARCH_HANDLER = "common.search.handler";
@@ -370,5 +372,9 @@ public final class FhirConstants {
 	public static final String COUNT_QUERY_CACHE = "countQueryCache";
 	
 	public static final String INCLUDE_MEMBER_PARAM = "member";
+	
+	public static final String USER_DATA_KEY_CREATE_IF_NOT_EXISTS = "fhir2_module_create_if_not_exists";
+	
+	public static final String USER_DATA_KEY_OUTCOME_CREATED = "fhir2_module_outcome_created";
 	
 }
