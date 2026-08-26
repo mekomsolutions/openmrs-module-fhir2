@@ -4,7 +4,7 @@
 
     <groupId>org.openmrs.module</groupId>
     <artifactId>fhir2</artifactId>
-    <version>2.5.2-SNAPSHOT</version>
+    <version>2.5.2-c2c-496</version>
     <packaging>pom</packaging>
     <name>FHIR2</name>
     <description>Implementation of FHIR R4 for OpenMRS</description>
@@ -97,14 +97,14 @@
 
     <distributionManagement>
         <repository>
-            <id>openmrs-repo-modules</id>
-            <name>OpenMRS Nexus Modules</name>
-            <url>https://mavenrepo.openmrs.org/modules</url>
+            <name>Mekom Solutions Nexus repo for releases</name>
+            <id>mks-nexus-public-releases</id>
+            <url>https://nexus.mekomsolutions.net/repository/maven-releases</url>
         </repository>
         <snapshotRepository>
-            <id>openmrs-repo-snapshots</id>
-            <name>OpenMRS Nexus Snapshots</name>
-            <url>https://mavenrepo.openmrs.org/snapshots</url>
+            <name>Mekom Solutions Nexus repo for snapshots</name>
+            <id>mks-nexus-public-snapshots</id>
+            <url>https://nexus.mekomsolutions.net/repository/maven-snapshots</url>
         </snapshotRepository>
     </distributionManagement>
 
